@@ -89,7 +89,7 @@ public class AuthActivity extends Activity {
         LinearLayout heading=Ui.row(this);heading.addView(Ui.icon(this,icon,Ui.BLUE,18));
         TextView title=Ui.text(this,label,14,Ui.INK,true);Ui.pad(title,7,0,0,0);
         heading.addView(title,new LinearLayout.LayoutParams(0,-2,1));parent.addView(heading);Ui.gap(parent,5);
-        LinearLayout wrapper=Ui.row(this);wrapper.setBackground(Ui.shape(this,Ui.BG,13,Ui.LINE));
+        LinearLayout wrapper=Ui.row(this);wrapper.setBackground(Ui.shape(this,Ui.FIELD,13,Ui.LINE));
         EditText field=new EditText(this);field.setId(android.view.View.generateViewId());title.setLabelFor(field.getId());
         field.setInputType(type);field.setSingleLine(true);field.setTextSize(15);field.setTypeface(android.graphics.Typeface.DEFAULT);
         field.setTextColor(Ui.INK);field.setHintTextColor(Ui.MUTED);field.setHint(hint);

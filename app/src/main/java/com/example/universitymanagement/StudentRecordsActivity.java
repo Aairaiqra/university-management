@@ -90,7 +90,7 @@ public class StudentRecordsActivity extends Activity {
         deptRow.addView(deptLabel);form.addView(deptRow);Ui.gap(form,5);
         departmentField=new Spinner(this,Spinner.MODE_DROPDOWN);
         departmentField.setId(View.generateViewId());deptLabel.setLabelFor(departmentField.getId());
-        departmentField.setBackground(Ui.shape(this,Ui.BG,11,Ui.LINE));
+        departmentField.setBackground(Ui.shape(this,Ui.FIELD,11,Ui.LINE));
         departmentField.setContentDescription("Select department");
         ArrayAdapter<String> departmentAdapter=new ArrayAdapter<>(this,android.R.layout.simple_spinner_item,departments);
         departmentAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -146,7 +146,7 @@ public class StudentRecordsActivity extends Activity {
         EditText field=new EditText(this);field.setId(View.generateViewId());title.setLabelFor(field.getId());
         field.setSingleLine(true);field.setTextSize(15);field.setTextColor(Ui.INK);
         field.setHintTextColor(Ui.MUTED);field.setHint(hint);field.setInputType(inputType);
-        field.setBackground(Ui.shape(this,Ui.BG,11,Ui.LINE));Ui.pad(field,12,8,12,8);
+        field.setBackground(Ui.shape(this,Ui.FIELD,11,Ui.LINE));Ui.pad(field,12,8,12,8);
         field.setMinimumHeight(Ui.dp(this,48));form.addView(field,Ui.lp(-1,-2));Ui.gap(form,10);return field;
     }
     private String value(EditText t){return t.getText().toString().trim();}
