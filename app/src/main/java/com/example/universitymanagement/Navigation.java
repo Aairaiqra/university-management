@@ -3,7 +3,6 @@ package com.example.universitymanagement;
 import android.app.Activity;
 import android.content.Intent;
 
-/** Shared destinations used by the labeled bottom navigation on each screen. */
 final class Navigation {
     static final String HOME="home", COURSES="courses", RECORDS="records", PROFILE="profile";
     static final String EXTRA_DESTINATION="destination";

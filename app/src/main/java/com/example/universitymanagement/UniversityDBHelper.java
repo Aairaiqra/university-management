@@ -9,7 +9,6 @@ import java.security.GeneralSecurityException;
 import java.util.ArrayList;
 import java.util.Locale;
 
-/** UniversityDB stores local accounts and their student registration records. */
 public class UniversityDBHelper extends SQLiteOpenHelper {
     public static final String DATABASE_NAME="UniversityDB";
     public static final String TABLE_NAME="Students";
@@ -37,7 +36,6 @@ public class UniversityDBHelper extends SQLiteOpenHelper {
     }
     @Override public void onCreate(SQLiteDatabase db){
         createStudents(db);createAccounts(db);
-        // Sample records are assigned to the first local account, not every account.
         addSample(db,new Student("001","Iqra Asghar","iqra@example.com","CS"));
         addSample(db,new Student("002","Sara Ahmed","sara@example.com","IT"));
         addSample(db,new Student("003","Zain Ul Abidin","zain@example.com","SE"));
@@ -47,7 +45,6 @@ public class UniversityDBHelper extends SQLiteOpenHelper {
     }
     @Override public void onUpgrade(SQLiteDatabase db,int oldVersion,int newVersion){
         if(oldVersion<2){
-            // The old app had no accounts. Keep its records for the first account created.
             db.execSQL("ALTER TABLE Students RENAME TO Students_v1");
             createStudents(db);createAccounts(db);
             db.execSQL("INSERT INTO Students (OwnerID,StudentID,StudentName,Email,Department) "+
@@ -66,7 +63,6 @@ public class UniversityDBHelper extends SQLiteOpenHelper {
         v.put(COL_DEPARTMENT,student.getDepartment());return v;
     }
 
-    // Register a new local account and preserve any records from the older version.
     Account createAccount(String name,String email,String registration,char[] password)throws GeneralSecurityException{
         PasswordTools.Hash hash=PasswordTools.create(password);
         String address=email.trim().toLowerCase(Locale.ROOT);
@@ -82,7 +78,6 @@ public class UniversityDBHelper extends SQLiteOpenHelper {
             db.setTransactionSuccessful();return new Account(id,name,address,registration);
         }finally{db.endTransaction();java.util.Arrays.fill(hash.value,(byte)0);}
     }
-    // Sign in using a password hash; no plain-text password is saved.
     Account authenticate(String email,char[] password)throws GeneralSecurityException{
         try(Cursor c=getReadableDatabase().query(ACCOUNTS,
                 new String[]{"AccountID","Name","Email","Registration","PasswordSalt","PasswordHash","HashAlgorithm","HashIterations"},
@@ -104,12 +99,10 @@ public class UniversityDBHelper extends SQLiteOpenHelper {
                 new String[]{String.valueOf(id)},SQLiteDatabase.CONFLICT_IGNORE)>0;
     }
 
-    // CREATE
     public boolean insertStudent(Student student){
         ContentValues v=values(student);v.put(COL_OWNER,owner());
         return getWritableDatabase().insertWithOnConflict(TABLE_NAME,null,v,SQLiteDatabase.CONFLICT_IGNORE)!=-1;
     }
-    // READ
     public ArrayList<Student> getAllStudents(){
         ArrayList<Student> results=new ArrayList<>();
         try(Cursor cursor=getReadableDatabase().query(TABLE_NAME,new String[]{COL_ID,COL_NAME,COL_EMAIL,COL_DEPARTMENT},
@@ -124,13 +117,11 @@ public class UniversityDBHelper extends SQLiteOpenHelper {
             return cursor.moveToFirst()?new Student(cursor.getString(0),cursor.getString(1),cursor.getString(2),cursor.getString(3)):null;
         }
     }
-    // UPDATE: only a record belonging to the current account can be changed.
     public boolean updateStudent(Student student){
         ContentValues v=values(student);v.remove(COL_ID);
         return getWritableDatabase().update(TABLE_NAME,v,COL_OWNER+"=? AND "+COL_ID+"=?",
                 new String[]{String.valueOf(owner()),student.getId()})>0;
     }
-    // DELETE: Student ID identifies the record inside the current account.
     public boolean deleteStudent(String id){
         return getWritableDatabase().delete(TABLE_NAME,COL_OWNER+"=? AND "+COL_ID+"=?",
                 new String[]{String.valueOf(owner()),id})>0;

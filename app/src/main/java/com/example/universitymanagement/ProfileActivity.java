@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.widget.LinearLayout;
 
-/** Displays the student name and registration number received through an explicit Intent. */
 public class ProfileActivity extends Activity {
     @Override public void onCreate(Bundle state){
         super.onCreate(state);

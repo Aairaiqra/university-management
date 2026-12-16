@@ -5,7 +5,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 
-/** Session state is stored privately and cleared on sign out. */
 final class SessionStore {
     private final SharedPreferences preferences;
     SessionStore(Context context){preferences=context.getSharedPreferences("campus_session",Context.MODE_PRIVATE);}

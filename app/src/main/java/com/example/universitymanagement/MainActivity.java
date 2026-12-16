@@ -10,7 +10,6 @@ import android.widget.Toast;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 
-/** Hosts the Home and Profile fragments, plus explicit and implicit activity navigation. */
 public class MainActivity extends FragmentActivity {
     public static final String EXTRA_NAME="student_name", EXTRA_REGISTRATION="registration_number";
     private String selected=Navigation.HOME;
@@ -62,7 +61,6 @@ public class MainActivity extends FragmentActivity {
     @Override public void onBackPressed(){
         if(Navigation.PROFILE.equals(selected))showFragment(Navigation.HOME);else super.onBackPressed();
     }
-    // Explicit Intent sends student data to ProfileActivity.
     public void openProfileActivity(){
         ProfileStore profile=new ProfileStore(this);
         Intent intent=new Intent(MainActivity.this,ProfileActivity.class);
@@ -71,7 +69,6 @@ public class MainActivity extends FragmentActivity {
     }
     public void openCourses(){startActivity(new Intent(this,CoursesActivity.class));}
     public void openRecords(){startActivity(new Intent(this,StudentRecordsActivity.class));}
-    // Implicit Intent asks the installed browser to open the university website.
     public void openWebsite(){
         Intent intent=new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.superior.edu.pk/"));
         try{startActivity(intent);}

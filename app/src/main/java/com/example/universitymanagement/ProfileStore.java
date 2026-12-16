@@ -2,7 +2,6 @@ package com.example.universitymanagement;
 
 import android.content.Context;
 
-/** Reads the active student's name, email and registration from SQLite. */
 final class ProfileStore {
     private final Context context;
     private final SessionStore session;

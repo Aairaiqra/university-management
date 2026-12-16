@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Adapter binds the saved SQLite records to reusable student cards. */
 public class StudentAdapter extends RecyclerView.Adapter<StudentAdapter.StudentViewHolder> {
     private final ArrayList<Student> students=new ArrayList<>();
     private final OnStudentClick callback;

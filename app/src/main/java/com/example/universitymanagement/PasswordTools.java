@@ -6,7 +6,6 @@ import java.security.SecureRandom;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 
-/** Salted PBKDF2 hashes for the app's local accounts. */
 final class PasswordTools {
     private PasswordTools(){}
     static final class Hash {
@@ -22,7 +21,6 @@ final class PasswordTools {
         String algorithm="PBKDF2WithHmacSHA256";int rounds=600000;
         try{SecretKeyFactory.getInstance(algorithm);}
         catch(java.security.NoSuchAlgorithmException unavailable){
-            // Older Android versions may only expose PBKDF2-HMAC-SHA1.
             algorithm="PBKDF2WithHmacSHA1";rounds=1300000;
         }
         return new Hash(salt,derive(password,salt,algorithm,rounds),algorithm,rounds);

@@ -22,7 +22,6 @@ import java.util.Arrays;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/** The local account screen supports registration and sign in without a server. */
 public class AuthActivity extends Activity {
     private final ExecutorService worker=Executors.newSingleThreadExecutor();
     private boolean signup=false,busy=false;

@@ -25,7 +25,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/** Registration form and RecyclerView share one screen, with two clearly labeled sections. */
 public class StudentRecordsActivity extends Activity {
     private final String[] departments={"Select department","CS","IT","SE","AI","Data Science","Other"};
     private EditText idField,nameField,emailField;
@@ -50,7 +49,6 @@ public class StudentRecordsActivity extends Activity {
         formScroll=Ui.scroll(this,createForm());content.addView(formScroll,new FrameLayout.LayoutParams(-1,-1));
         recordsPanel=createRecords();content.addView(recordsPanel,new FrameLayout.LayoutParams(-1,-1));
         LinearLayout bottom=Ui.bottomNav(this,Navigation.RECORDS);root.addView(bottom);setContentView(root);
-        // Give keyboard entry as much vertical room as possible.
         ViewCompat.setOnApplyWindowInsetsListener(root,(view,insets)->{
             bottom.setVisibility(insets.isVisible(WindowInsetsCompat.Type.ime())?View.GONE:View.VISIBLE);
             return insets;

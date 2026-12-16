@@ -1,6 +1,5 @@
 package com.example.universitymanagement;
 
-/** Immutable student row used by the SQLite helper and RecyclerView adapter. */
 public final class Student {
     private final String id,name,email,department;
     public Student(String id,String name,String email,String department){

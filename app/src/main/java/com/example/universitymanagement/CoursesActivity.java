@@ -11,7 +11,6 @@ import android.widget.ListView;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/** Five course names in an ArrayList, displayed using a native ListView and ArrayAdapter. */
 public class CoursesActivity extends Activity {
     private final ArrayList<String> courses=new ArrayList<>(Arrays.asList(
             "Mobile Application Development","Operating Systems","Computer Networks",
@@ -31,7 +30,6 @@ public class CoursesActivity extends Activity {
         Ui.pad(list,Ui.side(this),12,Ui.side(this),14);
         list.setDivider(new ColorDrawable(Color.TRANSPARENT));list.setDividerHeight(Ui.dp(this,8));
         list.setSelector(new ColorDrawable(0x221769D1));
-        // Put the introduction in the ListView header so all content remains scrollable on small screens.
         LinearLayout header=Ui.col(this);
         header.addView(Ui.hero(this,"Five courses","Explore your subjects and tap a course to read its details.",120,R.drawable.art_courses));
         Ui.gap(header,12);header.addView(Ui.section(this,"Course list"));

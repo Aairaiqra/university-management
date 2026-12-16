@@ -19,7 +19,6 @@ import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
 import android.os.Build;
 
-/** Reusable native-view helpers. Content is measured in dp/sp and allowed to wrap. */
 final class Ui {
     static final int NAVY=0xFF102E58, BLUE=0xFF205DCF, COBALT=0xFF1745AA,
             OCEAN=0xFF227DC8, SKY=0xFFE5EFFF, BG=0xFFF1F6FE, INK=0xFF183757,
@@ -79,7 +78,6 @@ final class Ui {
         TextView title=text(c,label,15,color,true);
         if(res!=0)pad(title,6,0,0,0);
         title.setGravity(Gravity.CENTER);
-        // The caption can wrap when a button is measured in a narrow row.
         item.addView(title,new LinearLayout.LayoutParams(-2,-2,0));
         clickable(item,primary?BLUE:SKY,0,12,run);
         item.setContentDescription(label);return item;
@@ -106,8 +104,6 @@ final class Ui {
         return hero(c,headline,sub,minHeight,R.drawable.art_campus);
     }
     static FrameLayout hero(Context c,String headline,String sub,int minHeight,int artRes){
-        // Draw the orbital decoration behind the content without letting its intrinsic size
-        // determine the card height. This keeps banners compact on short phone screens.
         android.graphics.drawable.Drawable orbit=c.getDrawable(R.drawable.bg_orbit);
         FrameLayout hero=new FrameLayout(c){
             @Override protected void onDraw(android.graphics.Canvas canvas){
@@ -124,7 +120,6 @@ final class Ui {
         artPosition.rightMargin=dp(c,4);hero.addView(picture,artPosition);
         LinearLayout textArea=col(c);textArea.setGravity(Gravity.CENTER_VERTICAL);
         textArea.setMinimumHeight(dp(c,minHeight));
-        // Keep the artwork to the right, but let the card grow for longer text and font scaling.
         int inset=compact(c)?96:122;
         pad(textArea,compact(c)?15:19,17,inset,17);
         TextView title=text(c,headline,compact(c)?22:25,WHITE,true);
@@ -198,7 +193,6 @@ final class Ui {
             gap(item,4);TextView caption=text(activity,label,12,active?NAVY:0xFFE3EEFF,active);
             caption.setGravity(Gravity.CENTER);item.addView(caption,lp(-1,-2));
             clickable(item,active?0xFFE6F1FF:0xFF000000,0,16,()->Navigation.go(activity,key));
-            // A transparent ripple background keeps the navy gradient visible on inactive tabs.
             if(!active)item.setBackground(new RippleDrawable(ColorStateList.valueOf(0x334A91FF),shape(activity,0x00000000,16,0),shape(activity,WHITE,16,0)));
             item.setSelected(active);item.setContentDescription(label+(active?", selected":""));
             LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(0,-2,1);
