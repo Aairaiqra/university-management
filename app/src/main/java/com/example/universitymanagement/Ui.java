@@ -21,7 +21,7 @@ import android.os.Build;
 
 final class Ui {
     static final int NAVY=0xFF102E58, BLUE=0xFF205DCF, COBALT=0xFF1745AA,
-            OCEAN=0xFF227DC8, SKY=0xFFE5EFFF, BG=0xFFF1F6FE, INK=0xFF183757,
+            OCEAN=0xFF227DC8, SKY=0xFFE5EFFF, BG=0xFFE6F0FD, INK=0xFF183757,
             MUTED=0xFF526B8A, LINE=0xFFD0DFF4, WHITE=Color.WHITE, TEALBLUE=0xFFDCEFFF;
     private Ui() {}
     static int dp(Context c,float n){return Math.round(n*c.getResources().getDisplayMetrics().density);}
