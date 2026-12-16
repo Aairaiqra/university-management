@@ -70,7 +70,7 @@ public class MainActivity extends FragmentActivity {
     public void openCourses(){startActivity(new Intent(this,CoursesActivity.class));}
     public void openRecords(){startActivity(new Intent(this,StudentRecordsActivity.class));}
     public void openWebsite(){
-        Intent intent=new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.superior.edu.pk/"));
+        Intent intent=new Intent(Intent.ACTION_VIEW,Uri.parse(Navigation.PORTFOLIO_URL));
         try{startActivity(intent);}
         catch(ActivityNotFoundException e){Toast.makeText(this,"No browser is installed on this device.",Toast.LENGTH_LONG).show();}
     }

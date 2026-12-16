@@ -6,6 +6,7 @@ import android.content.Intent;
 final class Navigation {
     static final String HOME="home", COURSES="courses", RECORDS="records", PROFILE="profile";
     static final String EXTRA_DESTINATION="destination";
+    static final String PORTFOLIO_URL="https://iqra-asghar-portfolio.vercel.app/";
     private Navigation() {}
     static void go(Activity from,String destination) {
         if(from instanceof MainActivity) {

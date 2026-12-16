@@ -28,7 +28,6 @@ public class AuthActivity extends Activity {
     private EditText nameField,registrationField,emailField,passwordField,confirmField;
     private TextView status;
     private LinearLayout submit;
-    private final String universityUrl="https://www.superior.edu.pk/";
 
     @Override protected void onCreate(Bundle state){
         super.onCreate(state);
@@ -80,7 +79,7 @@ public class AuthActivity extends Activity {
         Ui.gap(page,12);
         TextView note=Ui.text(this,"This is a local app account. Use a separate password from your university login.",12,Ui.MUTED,false);
         note.setGravity(Gravity.CENTER);page.addView(note);Ui.gap(page,5);
-        page.addView(Ui.action(this,"Visit Superior University",R.drawable.ic_globe,false,this::openUniversityWebsite));
+        page.addView(Ui.action(this,"Iqra Asghar Portfolio",R.drawable.ic_globe,false,this::openPortfolioWebsite));
         setContentView(Ui.scroll(this,page));page.requestFocus();Ui.reveal(form);
     }
     private EditText input(LinearLayout parent,String label,String hint,int type,int icon,boolean password){
@@ -167,8 +166,8 @@ public class AuthActivity extends Activity {
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);finish();
     }
-    private void openUniversityWebsite(){
-        try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(universityUrl)));}
+    private void openPortfolioWebsite(){
+        try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(Navigation.PORTFOLIO_URL)));}
         catch(ActivityNotFoundException e){Toast.makeText(this,"No browser is installed on this device.",Toast.LENGTH_LONG).show();}
     }
     @Override protected void onSaveInstanceState(Bundle out){
