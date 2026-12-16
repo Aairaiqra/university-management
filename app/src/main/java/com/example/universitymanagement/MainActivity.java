@@ -18,6 +18,7 @@ public class MainActivity extends FragmentActivity {
 
     @Override protected void onCreate(Bundle savedInstanceState){
         super.onCreate(savedInstanceState);
+        if(!SessionStore.require(this))return;
         LinearLayout root=Ui.col(this);root.setBackgroundColor(Ui.BG);
         LinearLayout top=Ui.row(this);int p=Ui.compact(this)?12:18;
         Ui.pad(top,p,9,p,9);top.setBackgroundColor(Ui.WHITE);
@@ -53,6 +54,8 @@ public class MainActivity extends FragmentActivity {
         Fragment fragment=Navigation.PROFILE.equals(tab)?new ProfileFragment():new HomeFragment();
         getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container,fragment,tab).commit();
         updateNav();
+        android.view.View container=findViewById(R.id.fragment_container);
+        if(container!=null)Ui.reveal(container);
     }
     private void updateNav(){navHost.removeAllViews();navHost.addView(Ui.bottomNav(this,selected));}
     @Override protected void onSaveInstanceState(Bundle out){out.putString("tab",selected);super.onSaveInstanceState(out);}

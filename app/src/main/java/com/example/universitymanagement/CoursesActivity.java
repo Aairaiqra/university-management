@@ -25,6 +25,7 @@ public class CoursesActivity extends Activity {
     };
     @Override public void onCreate(Bundle state){
         super.onCreate(state);
+        if(!SessionStore.require(this))return;
         LinearLayout root=Ui.col(this);root.setBackgroundColor(Ui.BG);Ui.toolBar(root,"My courses",this::finish);
         ListView list=new ListView(this);list.setId(R.id.course_list);list.setClipToPadding(false);
         Ui.pad(list,Ui.side(this),12,Ui.side(this),14);
@@ -32,7 +33,7 @@ public class CoursesActivity extends Activity {
         list.setSelector(new ColorDrawable(0x221769D1));
         // Put the introduction in the ListView header so all content remains scrollable on small screens.
         LinearLayout header=Ui.col(this);
-        header.addView(Ui.hero(this,"Five courses","Explore your subjects and tap a course to read its details.",120));
+        header.addView(Ui.hero(this,"Five courses","Explore your subjects and tap a course to read its details.",120,R.drawable.art_courses));
         Ui.gap(header,12);header.addView(Ui.section(this,"Course list"));
         Ui.gap(header,4);header.addView(Ui.text(this,"Select any course",13,Ui.MUTED,false));Ui.gap(header,8);
         list.addHeaderView(header,null,false);

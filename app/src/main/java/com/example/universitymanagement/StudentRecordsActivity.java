@@ -40,6 +40,7 @@ public class StudentRecordsActivity extends Activity {
 
     @Override public void onCreate(Bundle state){
         super.onCreate(state);
+        if(!SessionStore.require(this))return;
         database=new UniversityDBHelper(this);
         LinearLayout root=Ui.col(this);root.setBackgroundColor(Ui.BG);
         Ui.toolBar(root,"Student registration",this::finish);
@@ -62,21 +63,23 @@ public class StudentRecordsActivity extends Activity {
             showingRecords=state.getBoolean("showRecords",false);
         }
         refreshRecords();showPanel(showingRecords);
+        if(!showingRecords){formScroll.getChildAt(0).requestFocus();formScroll.post(()->formScroll.scrollTo(0,0));}
     }
     private void showPanel(boolean records){
         if(records)hideKeyboard();
         showingRecords=records;
         formScroll.setVisibility(records?View.GONE:View.VISIBLE);
         recordsPanel.setVisibility(records?View.VISIBLE:View.GONE);
+        Ui.reveal(records?recordsPanel:formScroll);
         tabBar.removeAllViews();
         Ui.addWeighted(tabBar,Ui.action(this,"Registration",R.drawable.ic_edit,!records,()->showPanel(false)),7);
         Ui.addWeighted(tabBar,Ui.action(this,"Saved records",R.drawable.ic_people,records,this::viewRecords),0);
     }
     private LinearLayout createForm(){
-        LinearLayout page=Ui.page(this);
-        page.addView(Ui.hero(this,"Register a student","Add new details or choose an existing record to edit.",112));
+        LinearLayout page=Ui.page(this);page.setFocusableInTouchMode(true);
+        page.addView(Ui.hero(this,"Register a student","Add new details or choose an existing record to edit.",112,R.drawable.art_account));
         Ui.gap(page,11);
-        LinearLayout form=Ui.card(this);form.setFocusableInTouchMode(true);
+        LinearLayout form=Ui.card(this);
         form.addView(Ui.section(this,"Student details"));Ui.gap(form,5);
         form.addView(Ui.text(this,"Use a unique Student ID for every record.",13,Ui.MUTED,false));Ui.gap(form,12);
         idField=field(form,R.drawable.ic_id,"Student ID","e.g. 004",InputType.TYPE_CLASS_NUMBER);
@@ -227,6 +230,7 @@ public class StudentRecordsActivity extends Activity {
     }
     @Override public void onBackPressed(){if(showingRecords)showPanel(false);else super.onBackPressed();}
     @Override protected void onSaveInstanceState(Bundle out){
+        if(idField==null){super.onSaveInstanceState(out);return;}
         out.putString("draftId",value(idField));out.putString("draftName",value(nameField));
         out.putString("draftEmail",value(emailField));out.putInt("draftDepartment",departmentField.getSelectedItemPosition());
         out.putBoolean("showRecords",showingRecords);super.onSaveInstanceState(out);
