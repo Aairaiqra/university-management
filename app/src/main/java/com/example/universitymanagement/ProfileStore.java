@@ -7,7 +7,7 @@ import android.content.SharedPreferences;
 final class ProfileStore {
     private final SharedPreferences prefs;
     ProfileStore(Context c) { prefs=c.getSharedPreferences("student_profile",Context.MODE_PRIVATE); }
-    String name(){return prefs.getString("name","Ayesha Malik");}
+    String name(){return prefs.getString("name","Iqra Asghar");}
     String registration(){return prefs.getString("registration","BSCS-001");}
     void save(String name,String registration){
         prefs.edit().putString("name",name).putString("registration",registration).apply();

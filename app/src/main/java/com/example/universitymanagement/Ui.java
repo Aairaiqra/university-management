@@ -1,5 +1,6 @@
 package com.example.universitymanagement;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
@@ -8,161 +9,147 @@ import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-/** Small reusable native-view helpers keep the screens clean and consistent. */
+/** Reusable native-view helpers. Content is measured in dp/sp and allowed to wrap. */
 final class Ui {
-    static final int NAVY = Color.rgb(16,44,81);
-    static final int BLUE = Color.rgb(23,105,209);
-    static final int SKY = Color.rgb(230,240,255);
-    static final int BG = Color.rgb(245,248,254);
-    static final int INK = Color.rgb(22,47,77);
-    static final int MUTED = Color.rgb(85,109,139);
-    static final int LINE = Color.rgb(219,230,245);
-    static final int WHITE = Color.WHITE;
-
+    static final int NAVY=0xFF102E58, BLUE=0xFF205DCF, COBALT=0xFF1745AA,
+            OCEAN=0xFF227DC8, SKY=0xFFE5EFFF, BG=0xFFF1F6FE, INK=0xFF183757,
+            MUTED=0xFF526B8A, LINE=0xFFD0DFF4, WHITE=Color.WHITE, TEALBLUE=0xFFDCEFFF;
     private Ui() {}
-    static int dp(Context c, float n) {
-        return Math.round(n * c.getResources().getDisplayMetrics().density);
+    static int dp(Context c,float n){return Math.round(n*c.getResources().getDisplayMetrics().density);}
+    static boolean compact(Context c){return c.getResources().getConfiguration().screenWidthDp<360;}
+    static int side(Context c){
+        int width=c.getResources().getConfiguration().screenWidthDp;
+        return width<360?12:width<=640?18:Math.max(20,(width-640)/2);
     }
-    static LinearLayout.LayoutParams lp(int w,int h) { return new LinearLayout.LayoutParams(w,h); }
-    static LinearLayout col(Context c) {
-        LinearLayout l = new LinearLayout(c);
-        l.setOrientation(LinearLayout.VERTICAL);
-        return l;
+    static LinearLayout.LayoutParams lp(int w,int h){return new LinearLayout.LayoutParams(w,h);}
+    static LinearLayout col(Context c){LinearLayout l=new LinearLayout(c);l.setOrientation(LinearLayout.VERTICAL);return l;}
+    static LinearLayout row(Context c){LinearLayout l=new LinearLayout(c);l.setOrientation(LinearLayout.HORIZONTAL);l.setGravity(Gravity.CENTER_VERTICAL);return l;}
+    static void pad(View v,int left,int top,int right,int bottom){
+        Context c=v.getContext();v.setPadding(dp(c,left),dp(c,top),dp(c,right),dp(c,bottom));
     }
-    static LinearLayout row(Context c) {
-        LinearLayout l = new LinearLayout(c);
-        l.setOrientation(LinearLayout.HORIZONTAL);
-        l.setGravity(Gravity.CENTER_VERTICAL);
-        return l;
+    static GradientDrawable shape(Context c,int color,int radius,int stroke){
+        GradientDrawable d=new GradientDrawable();d.setColor(color);d.setCornerRadius(dp(c,radius));
+        if(stroke!=0)d.setStroke(dp(c,1),stroke);return d;
     }
-    static void pad(View v, int left,int top,int right,int bottom) {
-        Context c=v.getContext();
-        v.setPadding(dp(c,left),dp(c,top),dp(c,right),dp(c,bottom));
+    static GradientDrawable gradient(Context c){
+        GradientDrawable d=new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{NAVY,COBALT,0xFF287DC9});
+        d.setCornerRadius(dp(c,22));return d;
     }
-    static GradientDrawable shape(Context c,int color,int radius,int stroke) {
-        GradientDrawable d=new GradientDrawable();
-        d.setColor(color); d.setCornerRadius(dp(c,radius));
-        if(stroke!=0)d.setStroke(dp(c,1),stroke);
-        return d;
-    }
-    static GradientDrawable gradient(Context c) {
-        GradientDrawable d=new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                new int[]{NAVY,Color.rgb(25,77,144),Color.rgb(24,112,193)});
-        d.setCornerRadius(dp(c,24));
-        return d;
-    }
-    static TextView text(Context c,String value,float size,int color,boolean bold) {
-        TextView t=new TextView(c);
-        t.setText(value);t.setTextSize(size);t.setTextColor(color);
+    static TextView text(Context c,String value,float size,int color,boolean bold){
+        TextView t=new TextView(c);t.setText(value);t.setTextSize(size);t.setTextColor(color);
         if(bold)t.setTypeface(Typeface.DEFAULT,Typeface.BOLD);
-        t.setIncludeFontPadding(true);
-        return t;
+        t.setIncludeFontPadding(true);return t;
     }
-    static TextView section(Context c,String s) { return text(c,s,20,INK,true); }
-    static void gap(LinearLayout parent,int n) {
-        View v=new View(parent.getContext());
-        parent.addView(v,lp(-1,dp(parent.getContext(),n)));
+    static TextView section(Context c,String title){return text(c,title,compact(c)?18:20,INK,true);}
+    static void gap(LinearLayout parent,int n){View v=new View(parent.getContext());parent.addView(v,lp(-1,dp(parent.getContext(),n)));}
+    static View rule(Context c){View line=new View(c);line.setBackgroundColor(LINE);return line;}
+    static ImageView icon(Context c,int res,int tint,int size){
+        ImageView v=new ImageView(c);v.setImageResource(res);v.setColorFilter(tint);
+        v.setLayoutParams(lp(dp(c,size),dp(c,size)));v.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        v.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);return v;
     }
-    static ImageView icon(Context c,int res,int tint,int size) {
-        ImageView v=new ImageView(c);
-        v.setImageResource(res);v.setColorFilter(tint);
-        v.setLayoutParams(lp(dp(c,size),dp(c,size)));
-        v.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        v.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        return v;
+    static ImageView iconTile(Context c,int res){return iconTile(c,res,BLUE,SKY);}
+    static ImageView iconTile(Context c,int res,int tint,int background){
+        ImageView v=icon(c,res,tint,compact(c)?42:46);
+        v.setBackground(shape(c,background,13,0));pad(v,10,10,10,10);return v;
     }
-    static ImageView iconTile(Context c,int res) {
-        ImageView v=icon(c,res,BLUE,46);
-        v.setBackground(shape(c,SKY,14,0));pad(v,11,11,11,11);
-        return v;
-    }
-    static void clickable(View v,int color,int stroke,int radius,Runnable action) {
+    static void clickable(View v,int color,int stroke,int radius,Runnable action){
         Context c=v.getContext();
-        v.setBackground(new RippleDrawable(ColorStateList.valueOf(0x332A78D8),
-                shape(c,color,radius,stroke),null));
+        v.setBackground(new RippleDrawable(ColorStateList.valueOf(0x332A78D8),shape(c,color,radius,stroke),null));
         v.setClickable(true);v.setFocusable(true);v.setOnClickListener(view->action.run());
     }
-    static LinearLayout card(Context c) {
-        LinearLayout card=col(c);card.setBackground(shape(c,WHITE,18,LINE));pad(card,16,16,16,16);
-        return card;
+    static LinearLayout card(Context c){
+        LinearLayout card=col(c);card.setBackground(shape(c,WHITE,18,LINE));
+        int p=compact(c)?12:16;pad(card,p,p,p,p);return card;
     }
-    static LinearLayout action(Context c,String label,int res,boolean primary,Runnable run) {
-        LinearLayout item=row(c);item.setGravity(Gravity.CENTER);pad(item,9,10,9,10);
-        item.setMinimumHeight(dp(c,48));
-        int color=primary?WHITE:BLUE;
-        if(res!=0) {
-            ImageView icon=icon(c,res,color,18);item.addView(icon);
-        }
+    static LinearLayout action(Context c,String label,int res,boolean primary,Runnable run){
+        LinearLayout item=row(c);item.setGravity(Gravity.CENTER);pad(item,8,9,8,9);
+        item.setMinimumHeight(dp(c,48));int color=primary?WHITE:BLUE;
+        if(res!=0)item.addView(icon(c,res,color,18));
         TextView title=text(c,label,14,color,true);
-        if(res!=0)title.setPadding(dp(c,6),0,0,0);
-        item.addView(title);
+        if(res!=0)pad(title,6,0,0,0);
+        title.setGravity(Gravity.CENTER);
+        // The caption can wrap when a button is measured in a narrow row.
+        item.addView(title,new LinearLayout.LayoutParams(-2,-2,0));
         clickable(item,primary?BLUE:SKY,0,12,run);
-        item.setContentDescription(label);
-        return item;
+        item.setContentDescription(label);return item;
     }
-    static void toolBar(LinearLayout root,String title,Runnable back) {
-        Context c=root.getContext();
-        LinearLayout bar=row(c);pad(bar,16,10,18,10);bar.setBackgroundColor(WHITE);
+    static void toolBar(LinearLayout root,String title,Runnable back){
+        Context c=root.getContext();int p=compact(c)?12:16;
+        LinearLayout bar=row(c);pad(bar,p,7,p,7);bar.setBackgroundColor(WHITE);
         ImageView arrow=icon(c,R.drawable.ic_back,BLUE,44);pad(arrow,11,11,11,11);
-        arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
-        arrow.setContentDescription("Go back");clickable(arrow,SKY,0,14,back);
-        bar.addView(arrow);
-        TextView t=text(c,title,20,INK,true);pad(t,14,0,0,0);
-        bar.addView(t,new LinearLayout.LayoutParams(0,-2,1));
-        root.addView(bar,lp(-1,-2));
+        arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);arrow.setContentDescription("Go back");
+        clickable(arrow,SKY,0,13,back);bar.addView(arrow);
+        TextView t=text(c,title,compact(c)?18:20,INK,true);pad(t,12,0,0,0);
+        bar.addView(t,new LinearLayout.LayoutParams(0,-2,1));root.addView(bar,lp(-1,-2));
+        root.addView(rule(c),lp(-1,dp(c,1)));
     }
-    static ScrollView scroll(Context c,LinearLayout content) {
-        ScrollView sc=new ScrollView(c);
-        sc.setFillViewport(true);sc.setClipToPadding(false);
-        sc.setVerticalScrollBarEnabled(false);
-        sc.addView(content,new ScrollView.LayoutParams(-1,-2));
-        return sc;
+    static ScrollView scroll(Context c,LinearLayout content){
+        ScrollView sc=new ScrollView(c);sc.setFillViewport(true);sc.setClipToPadding(false);
+        sc.setVerticalScrollBarEnabled(true);sc.addView(content,new ScrollView.LayoutParams(-1,-2));return sc;
     }
-    static LinearLayout page(Context c) {
-        LinearLayout p=col(c);p.setBackgroundColor(BG);pad(p,20,18,20,24);
-        return p;
+    static LinearLayout page(Context c){
+        LinearLayout p=col(c);p.setBackgroundColor(BG);int s=side(c);
+        pad(p,s,12,s,18);return p;
     }
-    static FrameLayout hero(Context c, String headline, String sub, int height) {
+    static FrameLayout hero(Context c,String headline,String sub,int minHeight){
         FrameLayout hero=new FrameLayout(c);hero.setBackground(gradient(c));hero.setClipToOutline(true);
-        hero.setLayoutParams(lp(-1,dp(c,height)));
-        ImageView illustration=new ImageView(c);
-        illustration.setImageResource(R.drawable.bg_orbit);
-        illustration.setScaleType(ImageView.ScaleType.FIT_XY);
-        illustration.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        hero.setMinimumHeight(dp(c,minHeight));hero.setLayoutParams(lp(-1,-2));
+        ImageView illustration=new ImageView(c);illustration.setImageResource(R.drawable.bg_orbit);
+        illustration.setScaleType(ImageView.ScaleType.FIT_XY);illustration.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         hero.addView(illustration,new FrameLayout.LayoutParams(-1,-1));
-        LinearLayout textArea=col(c);
-        textArea.setGravity(Gravity.CENTER_VERTICAL);
-        pad(textArea,20,14,100,14);
-        TextView title=text(c,headline,25,WHITE,true);
-        title.setLineSpacing(dp(c,2),1);
-        textArea.addView(title);
-        gap(textArea,7);
-        textArea.addView(text(c,sub,14,0xFFDAEBFF,false));
-        hero.addView(textArea,new FrameLayout.LayoutParams(-1,-1));
-        return hero;
+        LinearLayout textArea=col(c);textArea.setGravity(Gravity.CENTER_VERTICAL);
+        textArea.setMinimumHeight(dp(c,minHeight));
+        // Keep the artwork to the right, but let the card grow for longer text and font scaling.
+        int inset=compact(c)?62:88;
+        pad(textArea,compact(c)?15:19,17,inset,17);
+        TextView title=text(c,headline,compact(c)?22:25,WHITE,true);
+        title.setLineSpacing(dp(c,1),1);textArea.addView(title);gap(textArea,7);
+        textArea.addView(text(c,sub,14,0xFFE3F1FF,false));
+        hero.addView(textArea,new FrameLayout.LayoutParams(-1,-2,Gravity.CENTER_VERTICAL));return hero;
     }
-    static LinearLayout shortcut(Context c,int ico,String title,String subtitle,Runnable action) {
-        LinearLayout line=row(c);pad(line,13,14,13,14);
-        clickable(line,WHITE,LINE,16,action);
-        line.setContentDescription(title+", "+subtitle);
-        line.addView(iconTile(c,ico));
-        LinearLayout descriptions=col(c);pad(descriptions,12,0,7,0);
+    static LinearLayout shortcut(Context c,int ico,String title,String subtitle,Runnable action){
+        return shortcut(c,ico,title,subtitle,WHITE,BLUE,SKY,action);
+    }
+    static LinearLayout shortcut(Context c,int ico,String title,String subtitle,int background,int tint,int tileColor,Runnable action){
+        LinearLayout line=row(c);pad(line,12,13,12,13);line.setMinimumHeight(dp(c,82));
+        clickable(line,background,LINE,17,action);line.setContentDescription(title+", "+subtitle);
+        line.addView(iconTile(c,ico,tint,tileColor));
+        LinearLayout descriptions=col(c);pad(descriptions,11,0,5,0);
         descriptions.addView(text(c,title,16,INK,true));gap(descriptions,3);
         descriptions.addView(text(c,subtitle,13,MUTED,false));
-        line.addView(descriptions,new LinearLayout.LayoutParams(0,-2,1));
-        line.addView(icon(c,R.drawable.ic_chevron,MUTED,18));
+        line.addView(descriptions,new LinearLayout.LayoutParams(0,-2,1));line.addView(icon(c,R.drawable.ic_chevron,BLUE,18));
         return line;
     }
-    static void addWeighted(LinearLayout parent,View child, int marginRight) {
-        LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-2,1);
-        p.rightMargin=dp(parent.getContext(),marginRight);
-        parent.addView(child,p);
+    static void addWeighted(LinearLayout parent,View child,int marginRight){
+        LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-2,1);p.rightMargin=dp(parent.getContext(),marginRight);parent.addView(child,p);
+    }
+    static LinearLayout bottomNav(Activity activity,String selected){
+        LinearLayout wrap=col(activity);wrap.setBackgroundColor(WHITE);
+        wrap.addView(rule(activity),lp(-1,dp(activity,1)));
+        LinearLayout bar=row(activity);pad(bar,6,5,6,6);
+        String[] labels={"Home","Courses","Records","Profile"};
+        String[] keys={Navigation.HOME,Navigation.COURSES,Navigation.RECORDS,Navigation.PROFILE};
+        int[] icons={R.drawable.ic_home,R.drawable.ic_book,R.drawable.ic_people,R.drawable.ic_user};
+        for(int i=0;i<labels.length;i++){
+            String key=keys[i], label=labels[i];boolean active=selected.equals(key);
+            LinearLayout item=col(activity);item.setGravity(Gravity.CENTER);pad(item,1,5,1,5);
+            item.setMinimumHeight(dp(activity,58));
+            LinearLayout highlight=row(activity);highlight.setGravity(Gravity.CENTER);
+            highlight.setBackground(shape(activity,active?SKY:WHITE,12,0));pad(highlight,12,5,12,5);
+            highlight.addView(icon(activity,icons[i],active?BLUE:MUTED,22));item.addView(highlight,lp(-2,-2));
+            TextView caption=text(activity,label,12,active?BLUE:MUTED,active);
+            caption.setGravity(Gravity.CENTER);item.addView(caption,lp(-1,-2));
+            clickable(item,WHITE,0,12,()->Navigation.go(activity,key));item.setSelected(active);
+            item.setContentDescription(label+(active?", selected":""));
+            bar.addView(item,new LinearLayout.LayoutParams(0,-2,1));
+        }
+        wrap.addView(bar,lp(-1,-2));return wrap;
     }
 }

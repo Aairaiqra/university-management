@@ -4,95 +4,74 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.view.Gravity;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 import android.widget.Toast;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 
-/** Hosts two AndroidX fragments and demonstrates explicit / implicit Intents. */
+/** Hosts the Home and Profile fragments, plus explicit and implicit activity navigation. */
 public class MainActivity extends FragmentActivity {
-    public static final String EXTRA_NAME="student_name";
-    public static final String EXTRA_REGISTRATION="registration_number";
-    private static final String HOME="home";
-    private static final String PROFILE="profile";
-    private String selected=HOME;
-    private LinearLayout homeNav,profileNav;
+    public static final String EXTRA_NAME="student_name", EXTRA_REGISTRATION="registration_number";
+    private String selected=Navigation.HOME;
+    private LinearLayout navHost;
 
-    @Override protected void onCreate(Bundle savedInstanceState) {
+    @Override protected void onCreate(Bundle savedInstanceState){
         super.onCreate(savedInstanceState);
         LinearLayout root=Ui.col(this);root.setBackgroundColor(Ui.BG);
-        LinearLayout top=Ui.row(this);Ui.pad(top,20,13,20,12);top.setBackgroundColor(Ui.WHITE);
-        top.addView(Ui.iconTile(this,R.drawable.ic_campus));
-        LinearLayout label=Ui.col(this);Ui.pad(label,11,0,0,0);
-        label.addView(Ui.text(this,"University Management",19,Ui.NAVY,true));
-        label.addView(Ui.text(this,"Your campus portal",12,Ui.MUTED,false));
-        top.addView(label,new LinearLayout.LayoutParams(0,-2,1));
-        root.addView(top,Ui.lp(-1,-2));
-
-        FrameLayout container=new FrameLayout(this);
-        container.setId(R.id.fragment_container);
+        LinearLayout top=Ui.row(this);int p=Ui.compact(this)?12:18;
+        Ui.pad(top,p,9,p,9);top.setBackgroundColor(Ui.WHITE);
+        top.addView(Ui.iconTile(this,R.drawable.ic_campus,Ui.WHITE,Ui.BLUE));
+        LinearLayout label=Ui.col(this);Ui.pad(label,10,0,0,0);
+        label.addView(Ui.text(this,"University Management",Ui.compact(this)?17:19,Ui.NAVY,true));
+        label.addView(Ui.text(this,"Student campus portal",12,Ui.MUTED,false));
+        top.addView(label,new LinearLayout.LayoutParams(0,-2,1));root.addView(top,Ui.lp(-1,-2));
+        root.addView(Ui.rule(this),Ui.lp(-1,Ui.dp(this,1)));
+        FrameLayout container=new FrameLayout(this);container.setId(R.id.fragment_container);
         root.addView(container,new LinearLayout.LayoutParams(-1,0,1));
-        LinearLayout bottom=Ui.row(this);Ui.pad(bottom,14,8,14,8);
-        bottom.setBackgroundColor(Ui.WHITE);
-        homeNav=Ui.col(this);profileNav=Ui.col(this);
-        bottom.addView(homeNav,new LinearLayout.LayoutParams(0,-2,1));
-        bottom.addView(profileNav,new LinearLayout.LayoutParams(0,-2,1));
-        root.addView(bottom,Ui.lp(-1,-2));
-        setContentView(root);
-        if(savedInstanceState==null) showFragment(HOME);
-        else {
-            selected=savedInstanceState.getString("tab",HOME);
-            updateNav();
+        navHost=Ui.col(this);root.addView(navHost,Ui.lp(-1,-2));setContentView(root);
+        if(savedInstanceState==null){
+            String destination=getIntent().getStringExtra(Navigation.EXTRA_DESTINATION);
+            showFragment(Navigation.PROFILE.equals(destination)?Navigation.PROFILE:Navigation.HOME);
+            if(Navigation.COURSES.equals(destination)||Navigation.RECORDS.equals(destination))navigate(destination);
+        }else{
+            selected=savedInstanceState.getString("tab",Navigation.HOME);updateNav();
         }
     }
-    void showFragment(String tab) {
+    @Override protected void onNewIntent(Intent intent){
+        super.onNewIntent(intent);setIntent(intent);
+        String destination=intent.getStringExtra(Navigation.EXTRA_DESTINATION);
+        if(destination!=null)navigate(destination);
+    }
+    void navigate(String destination){
+        if(Navigation.COURSES.equals(destination)){openCourses();return;}
+        if(Navigation.RECORDS.equals(destination)){openRecords();return;}
+        if(!selected.equals(destination))showFragment(destination);
+    }
+    void showFragment(String tab){
         selected=tab;
-        Fragment fragment=PROFILE.equals(tab)?new ProfileFragment():new HomeFragment();
-        getSupportFragmentManager().beginTransaction()
-                .replace(R.id.fragment_container,fragment,tab).commit();
+        Fragment fragment=Navigation.PROFILE.equals(tab)?new ProfileFragment():new HomeFragment();
+        getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container,fragment,tab).commit();
         updateNav();
     }
-    private void updateNav() {
-        buildNav(homeNav,"Home",R.drawable.ic_home,HOME);
-        buildNav(profileNav,"Profile",R.drawable.ic_user,PROFILE);
+    private void updateNav(){navHost.removeAllViews();navHost.addView(Ui.bottomNav(this,selected));}
+    @Override protected void onSaveInstanceState(Bundle out){out.putString("tab",selected);super.onSaveInstanceState(out);}
+    @Override public void onBackPressed(){
+        if(Navigation.PROFILE.equals(selected))showFragment(Navigation.HOME);else super.onBackPressed();
     }
-    private void buildNav(LinearLayout item,String title,int icon,String tag) {
-        item.removeAllViews();
-        boolean active=selected.equals(tag);
-        item.setGravity(Gravity.CENTER);Ui.pad(item,8,7,8,7);
-        ImageView image=Ui.icon(this,icon,active?Ui.BLUE:Ui.MUTED,23);
-        item.addView(image);Ui.gap(item,2);
-        TextView t=Ui.text(this,title,12,active?Ui.BLUE:Ui.MUTED,active);item.addView(t);
-        Ui.clickable(item,active?Ui.SKY:Ui.WHITE,0,15,()->{
-            if(!selected.equals(tag))showFragment(tag);
-        });
-        item.setContentDescription(title+(active?", selected":""));
-        item.setSelected(active);
-    }
-    @Override protected void onSaveInstanceState(Bundle out){
-        out.putString("tab",selected);super.onSaveInstanceState(out);
-    }
-    // A1 and A2: explicit Activity intent plus two extras.
-    public void openProfileActivity() {
+    // Explicit Intent sends student data to ProfileActivity.
+    public void openProfileActivity(){
         ProfileStore profile=new ProfileStore(this);
         Intent intent=new Intent(MainActivity.this,ProfileActivity.class);
-        intent.putExtra(EXTRA_NAME,profile.name());
-        intent.putExtra(EXTRA_REGISTRATION,profile.registration());
+        intent.putExtra(EXTRA_NAME,profile.name());intent.putExtra(EXTRA_REGISTRATION,profile.registration());
         startActivity(intent);
     }
     public void openCourses(){startActivity(new Intent(this,CoursesActivity.class));}
     public void openRecords(){startActivity(new Intent(this,StudentRecordsActivity.class));}
-
-    // A3: implicit intent delegates opening a URL to an installed browser.
-    public void openWebsite() {
+    // Implicit Intent asks the installed browser to open the university website.
+    public void openWebsite(){
         Intent intent=new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.superior.edu.pk/"));
-        try { startActivity(intent); }
-        catch (ActivityNotFoundException e) {
-            Toast.makeText(this,"No browser is installed on this device.",Toast.LENGTH_LONG).show();
-        }
+        try{startActivity(intent);}
+        catch(ActivityNotFoundException e){Toast.makeText(this,"No browser is installed on this device.",Toast.LENGTH_LONG).show();}
     }
 }

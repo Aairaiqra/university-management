@@ -25,7 +25,7 @@ public class UniversityDBHelper extends SQLiteOpenHelper {
                 COL_EMAIL+" TEXT NOT NULL, "+
                 COL_DEPARTMENT+" TEXT NOT NULL)");
         // Fictional starter data, inserted once on the first creation of the database.
-        db.insertOrThrow(TABLE_NAME,null,values(new Student("001","Ali Khan","ali@example.com","CS")));
+        db.insertOrThrow(TABLE_NAME,null,values(new Student("001","Iqra Asghar","iqra@example.com","CS")));
         db.insertOrThrow(TABLE_NAME,null,values(new Student("002","Sara Ahmed","sara@example.com","IT")));
         db.insertOrThrow(TABLE_NAME,null,values(new Student("003","Zain Ul Abidin","zain@example.com","SE")));
     }

@@ -5,12 +5,12 @@
     android:padding="16dp" android:minHeight="80dp"
     android:background="@drawable/bg_course_card">
     <ImageView android:layout_width="38dp" android:layout_height="38dp"
-        android:padding="7dp" android:src="@drawable/ic_book" android:tint="#1769D1"
+        android:padding="7dp" android:src="@drawable/ic_book" android:tint="#FFFFFF"
         android:background="@drawable/bg_icon" android:importantForAccessibility="no"/>
     <TextView android:id="@+id/course_name" android:layout_width="0dp"
         android:layout_weight="1" android:layout_height="wrap_content"
-        android:layout_marginStart="14dp" android:textColor="#162F4D"
+        android:layout_marginStart="14dp" android:textColor="#183757"
         android:textSize="16sp" android:textStyle="bold"/>
     <ImageView android:layout_width="19dp" android:layout_height="19dp"
-        android:src="@drawable/ic_chevron" android:tint="#6F87A5" android:importantForAccessibility="no"/>
+        android:src="@drawable/ic_chevron" android:tint="#205DCF" android:importantForAccessibility="no"/>
 </LinearLayout>
