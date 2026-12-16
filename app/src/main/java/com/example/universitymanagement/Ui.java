@@ -20,9 +20,9 @@ import android.animation.ValueAnimator;
 import android.os.Build;
 
 final class Ui {
-    static final int NAVY=0xFF102E58, BLUE=0xFF205DCF, COBALT=0xFF1745AA,
-            OCEAN=0xFF227DC8, SKY=0xFFE5EFFF, BG=0xFFCBDEF8, FIELD=0xFFE6F0FD, INK=0xFF183757,
-            MUTED=0xFF526B8A, LINE=0xFFD0DFF4, WHITE=Color.WHITE, TEALBLUE=0xFFDCEFFF;
+    static final int NAVY=0xFF0D2545, BLUE=0xFF21476F, COBALT=0xFF193D65,
+            OCEAN=0xFF315C86, SKY=0xFFE5EFFF, BG=0xFFCBDEF8, FIELD=0xFFE6F0FD, INK=0xFF142B45,
+            MUTED=0xFF3B526E, LINE=0xFFB8CDE6, WHITE=Color.WHITE, TEALBLUE=0xFFDCEFFF;
     private Ui() {}
     static int dp(Context c,float n){return Math.round(n*c.getResources().getDisplayMetrics().density);}
     static boolean compact(Context c){return c.getResources().getConfiguration().screenWidthDp<360;}
@@ -41,7 +41,7 @@ final class Ui {
         if(stroke!=0)d.setStroke(dp(c,1),stroke);return d;
     }
     static GradientDrawable gradient(Context c){
-        GradientDrawable d=new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{NAVY,COBALT,0xFF287DC9});
+        GradientDrawable d=new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{NAVY,COBALT,0xFF315C86});
         d.setCornerRadius(dp(c,22));return d;
     }
     static TextView text(Context c,String value,float size,int color,boolean bold){
@@ -64,7 +64,7 @@ final class Ui {
     }
     static void clickable(View v,int color,int stroke,int radius,Runnable action){
         Context c=v.getContext();
-        v.setBackground(new RippleDrawable(ColorStateList.valueOf(0x332A78D8),shape(c,color,radius,stroke),null));
+        v.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33466D97),shape(c,color,radius,stroke),null));
         v.setClickable(true);v.setFocusable(true);v.setOnClickListener(view->action.run());
     }
     static LinearLayout card(Context c){
@@ -124,7 +124,7 @@ final class Ui {
         pad(textArea,compact(c)?15:19,17,inset,17);
         TextView title=text(c,headline,compact(c)?22:25,WHITE,true);
         title.setLineSpacing(dp(c,1),1);textArea.addView(title);gap(textArea,7);
-        textArea.addView(text(c,sub,14,0xFFE3F1FF,false));
+        textArea.addView(text(c,sub,14,0xFFF2F7FF,false));
         hero.addView(textArea,new FrameLayout.LayoutParams(-1,-2,Gravity.CENTER_VERTICAL));return hero;
     }
     static LinearLayout shortcut(Context c,int ico,String title,String subtitle,Runnable action){
@@ -180,7 +180,7 @@ final class Ui {
         int horizontal=compact(activity)?7:Math.max(10,side(activity));
         pad(wrap,horizontal,4,horizontal,6);
         LinearLayout bar=row(activity);pad(bar,5,5,5,5);
-        GradientDrawable nav=new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,new int[]{NAVY,0xFF1B4A99});
+        GradientDrawable nav=new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,new int[]{NAVY,0xFF193D65});
         nav.setCornerRadius(dp(activity,23));bar.setBackground(nav);bar.setElevation(dp(activity,3));
         String[] labels={"Home","Courses","Records","Profile"};
         String[] keys={Navigation.HOME,Navigation.COURSES,Navigation.RECORDS,Navigation.PROFILE};
@@ -189,11 +189,11 @@ final class Ui {
             String key=keys[i],label=labels[i];boolean active=selected.equals(key);
             LinearLayout item=col(activity);item.setGravity(Gravity.CENTER);pad(item,2,6,2,6);
             item.setMinimumHeight(dp(activity,62));
-            item.addView(icon(activity,icons[i],active?BLUE:0xFFE3EEFF,23));
-            gap(item,4);TextView caption=text(activity,label,12,active?NAVY:0xFFE3EEFF,active);
+            item.addView(icon(activity,icons[i],active?BLUE:0xFFF4F8FE,23));
+            gap(item,4);TextView caption=text(activity,label,12,active?NAVY:0xFFF4F8FE,true);
             caption.setGravity(Gravity.CENTER);item.addView(caption,lp(-1,-2));
             clickable(item,active?0xFFE6F1FF:0xFF000000,0,16,()->Navigation.go(activity,key));
-            if(!active)item.setBackground(new RippleDrawable(ColorStateList.valueOf(0x334A91FF),shape(activity,0x00000000,16,0),shape(activity,WHITE,16,0)));
+            if(!active)item.setBackground(new RippleDrawable(ColorStateList.valueOf(0x337193BB),shape(activity,0x00000000,16,0),shape(activity,WHITE,16,0)));
             item.setSelected(active);item.setContentDescription(label+(active?", selected":""));
             LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(0,-2,1);
             params.setMargins(dp(activity,2),0,dp(activity,2),0);bar.addView(item,params);
