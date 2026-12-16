@@ -29,11 +29,11 @@ public class CoursesActivity extends Activity {
         ListView list=new ListView(this);list.setId(R.id.course_list);list.setClipToPadding(false);
         Ui.pad(list,Ui.side(this),12,Ui.side(this),14);
         list.setDivider(new ColorDrawable(Color.TRANSPARENT));list.setDividerHeight(Ui.dp(this,8));
-        list.setSelector(new ColorDrawable(0x2221476F));
+        list.setSelector(new ColorDrawable(0x22294660));
         LinearLayout header=Ui.col(this);
-        header.addView(Ui.hero(this,"Five courses","Explore your subjects and tap a course to read its details.",120,R.drawable.art_courses));
+        header.addView(Ui.hero(this,"Five courses","Select a subject to view its course description.",120,R.drawable.art_courses));
         Ui.gap(header,12);header.addView(Ui.section(this,"Course list"));
-        Ui.gap(header,4);header.addView(Ui.text(this,"Select any course",13,Ui.MUTED,false));Ui.gap(header,8);
+        Ui.gap(header,9);
         list.addHeaderView(header,null,false);
         ArrayAdapter<String> adapter=new ArrayAdapter<>(this,R.layout.row_course,R.id.course_name,courses);
         list.setAdapter(adapter);

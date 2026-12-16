@@ -20,11 +20,11 @@ public class MainActivity extends FragmentActivity {
         if(!SessionStore.require(this))return;
         LinearLayout root=Ui.col(this);root.setBackgroundColor(Ui.BG);
         LinearLayout top=Ui.row(this);int p=Ui.compact(this)?12:18;
-        Ui.pad(top,p,9,p,9);top.setBackgroundColor(Ui.WHITE);
+        Ui.pad(top,p,10,p,10);top.setBackgroundColor(Ui.WHITE);
         top.addView(Ui.iconTile(this,R.drawable.ic_campus,Ui.WHITE,Ui.BLUE));
         LinearLayout label=Ui.col(this);Ui.pad(label,10,0,0,0);
         label.addView(Ui.text(this,"University Management",Ui.compact(this)?17:19,Ui.NAVY,true));
-        label.addView(Ui.text(this,"Student campus portal",12,Ui.MUTED,false));
+        label.addView(Ui.text(this,"Student portal",12,Ui.MUTED,false));
         top.addView(label,new LinearLayout.LayoutParams(0,-2,1));root.addView(top,Ui.lp(-1,-2));
         root.addView(Ui.rule(this),Ui.lp(-1,Ui.dp(this,1)));
         FrameLayout container=new FrameLayout(this);container.setId(R.id.fragment_container);

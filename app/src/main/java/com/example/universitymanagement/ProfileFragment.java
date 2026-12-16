@@ -21,7 +21,7 @@ public class ProfileFragment extends Fragment {
         LinearLayout info=Ui.card(activity);
         LinearLayout identity=Ui.row(activity);
         avatar=Ui.text(activity,initials(store.name()),21,Ui.WHITE,true);
-        avatar.setGravity(android.view.Gravity.CENTER);avatar.setBackground(Ui.shape(activity,Ui.BLUE,17,0));
+        avatar.setGravity(android.view.Gravity.CENTER);avatar.setBackground(Ui.shape(activity,Ui.BLUE,11,0));
         identity.addView(avatar,Ui.lp(Ui.dp(activity,58),Ui.dp(activity,58)));
         LinearLayout person=Ui.col(activity);Ui.pad(person,12,0,0,0);
         person.addView(Ui.text(activity,"Student name",12,Ui.MUTED,false));

@@ -50,15 +50,13 @@ public class AuthActivity extends Activity {
         LinearLayout brand=Ui.row(this);brand.addView(Ui.iconTile(this,R.drawable.ic_campus,Ui.WHITE,Ui.BLUE));
         LinearLayout brandText=Ui.col(this);Ui.pad(brandText,11,0,0,0);
         brandText.addView(Ui.text(this,"University Management",Ui.compact(this)?17:19,Ui.NAVY,true));
-        brandText.addView(Ui.text(this,"Student campus portal",13,Ui.MUTED,false));
+        brandText.addView(Ui.text(this,"Student portal",13,Ui.MUTED,false));
         brand.addView(brandText,new LinearLayout.LayoutParams(0,-2,1));page.addView(brand);
-        Ui.gap(page,12);
-        page.addView(Ui.authArt(this,signup?R.drawable.art_account:R.drawable.art_campus));
+        Ui.gap(page,16);
+        page.addView(Ui.hero(this,signup?"Create your account":"Welcome back",
+                signup?"Register to manage your student information.":"Sign in to your campus dashboard.",150,
+                signup?R.drawable.art_account:R.drawable.art_campus));
         Ui.gap(page,15);
-        page.addView(Ui.text(this,signup?"Create your account":"Welcome back",Ui.compact(this)?25:29,Ui.NAVY,true));
-        Ui.gap(page,3);
-        page.addView(Ui.text(this,signup?"Register to manage your student information.":"Sign in to continue to your campus dashboard.",14,Ui.MUTED,false));
-        Ui.gap(page,13);
         LinearLayout form=Ui.card(this);
         if(signup){
             nameField=input(form,"Full name","Enter your name",InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_CAP_WORDS,R.drawable.ic_user,false);
@@ -89,7 +87,7 @@ public class AuthActivity extends Activity {
         LinearLayout heading=Ui.row(this);heading.addView(Ui.icon(this,icon,Ui.BLUE,18));
         TextView title=Ui.text(this,label,14,Ui.INK,true);Ui.pad(title,7,0,0,0);
         heading.addView(title,new LinearLayout.LayoutParams(0,-2,1));parent.addView(heading);Ui.gap(parent,5);
-        LinearLayout wrapper=Ui.row(this);wrapper.setBackground(Ui.shape(this,Ui.FIELD,13,Ui.LINE));
+        LinearLayout wrapper=Ui.row(this);wrapper.setBackground(Ui.shape(this,Ui.FIELD,9,Ui.LINE));
         EditText field=new EditText(this);field.setId(android.view.View.generateViewId());title.setLabelFor(field.getId());
         field.setInputType(type);field.setSingleLine(true);field.setTextSize(15);field.setTypeface(android.graphics.Typeface.DEFAULT);
         field.setTextColor(Ui.INK);field.setHintTextColor(Ui.MUTED);field.setHint(hint);
