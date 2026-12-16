@@ -30,7 +30,7 @@ public class HomeFragment extends Fragment {
         Ui.gap(page,17);page.addView(Ui.section(activity,"Account & campus"));Ui.gap(page,9);
         page.addView(Ui.shortcut(activity,R.drawable.ic_user,"My profile","View or update student information",()->activity.navigate(Navigation.PROFILE)));
         Ui.gap(page,8);
-        page.addView(Ui.shortcut(activity,R.drawable.ic_globe,"Iqra Asghar Portfolio","View projects and achievements",activity::openWebsite));
+        page.addView(Ui.shortcut(activity,R.drawable.ic_globe,"University website","Opens student portfolio",activity::openWebsite));
         return Ui.scroll(activity,page);
     }
 }

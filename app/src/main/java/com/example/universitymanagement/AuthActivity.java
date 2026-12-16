@@ -79,7 +79,9 @@ public class AuthActivity extends Activity {
         Ui.gap(page,12);
         TextView note=Ui.text(this,"This is a local app account. Use a separate password from your university login.",12,Ui.MUTED,false);
         note.setGravity(Gravity.CENTER);page.addView(note);Ui.gap(page,5);
-        page.addView(Ui.action(this,"Iqra Asghar Portfolio",R.drawable.ic_globe,false,this::openPortfolioWebsite));
+        page.addView(Ui.action(this,"Visit Superior University",R.drawable.ic_globe,false,this::openPortfolioWebsite));
+        TextView destination=Ui.text(this,"Opens student portfolio",12,Ui.MUTED,false);
+        destination.setGravity(Gravity.CENTER);Ui.gap(page,5);page.addView(destination);
         setContentView(Ui.scroll(this,page));page.requestFocus();Ui.reveal(form);
     }
     private EditText input(LinearLayout parent,String label,String hint,int type,int icon,boolean password){
